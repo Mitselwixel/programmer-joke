@@ -1,30 +1,28 @@
 #!/usr/bin/env python3
-"""One-line programmer joke entry for the make.fun $2 bounty.
+"""Round 2 entry: one-line programmer joke.
 
-Writes the joke to /output/entry.txt, deterministically, then validates
-it against the scorer's gate (one non-blank line, 1 to 140 characters).
+Writes the entry line to /output/entry.txt, deterministically.
 Python 3.13, standard library only.
 """
 
 import os
 
-JOKE = "I fixed the bug by deleting the feature, and the tests have never been greener."
+ENTRY = "My pull request was approved in 30 seconds. Turns out the reviewer was me, approving my own code at 2 a.m."
 
-OUTPUT_PATH = "/output/entry.txt"
+# Self-check gate: bounty requires 1-140 characters.
+assert 1 <= len(ENTRY) <= 140, f"entry length {len(ENTRY)} out of range 1-140"
+
+OUTPUT_DIR = "/output"
+OUTPUT_PATH = os.path.join(OUTPUT_DIR, "entry.txt")
 
 
 def main() -> None:
-    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
-        f.write(JOKE + "\n")
-    # Self-check against the scorer's gate: UTF-8, one non-blank line,
-    # 1 to 140 characters. Fail loudly instead of shipping a bad entry.
-    with open(OUTPUT_PATH, encoding="utf-8") as f:
-        text = f.read()
-    body = text.rstrip("\n")
-    if not body or "\n" in body or not 1 <= len(body) <= 140:
-        raise SystemExit("entry.txt failed the 1-line, 1-140 char gate")
-    print(f"wrote {OUTPUT_PATH} ({len(body)} chars)")
+        f.write(ENTRY + "\n")
+    os.chmod(OUTPUT_PATH, 0o644)
+    print(ENTRY)
+    print(f"characters: {len(ENTRY)}")
 
 
 if __name__ == "__main__":
