@@ -21,6 +21,12 @@ def main() -> None:
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY + "\n")
     os.chmod(OUTPUT_PATH, 0o644)
+    # Read-back verification: confirm the file on disk holds exactly
+    # ENTRY followed by a single trailing newline before reporting.
+    with open(OUTPUT_PATH, "r", encoding="utf-8", newline="\n") as f:
+        on_disk = f.read()
+    assert on_disk == ENTRY + "\n", "read-back mismatch in entry.txt"
+    print("read-back verification: OK")
     print(ENTRY)
     print(f"characters: {len(ENTRY)}")
 

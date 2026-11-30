@@ -10,6 +10,13 @@ Entry line:
 
 > My pull request was approved in 30 seconds. Turns out the reviewer was me, approving my own code at 2 a.m.
 
+## Revision — 1 December 2026
+
+Added read-back verification to main.py: after writing /output/entry.txt the
+program reads the file back and asserts its content is exactly ENTRY + "\n",
+printing "read-back verification: OK". Re-ran `python3 main.py`; entry still
+106 characters and the read-back check passes.
+
 ## Test
 
 ```sh
